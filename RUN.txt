@@ -1,0 +1,4 @@
+
+How to run
+1. python main.py   -> runs all 5 mazes and prints the results table
+2. python gui.py    -> opens the window (AI mode draws the route, Player mode moves with the arrow keys)
