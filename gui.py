@@ -1,5 +1,5 @@
 import tkinter as tk
-from maze import mazes, load_maze, find_symbol, is_valid_move
+from maze import mazes, load_maze, find_symbol, is_valid_move, is_valid_maze
 from search import bfs, dfs
 
 CELL = 60
@@ -54,11 +54,16 @@ current_maze = "Easy"
 current_algorithm = bfs
 mode = "AI"
 grid = load_maze(current_maze)
+valid = True #whether the maze on screen passed the same check main.py uses
 
 def show():
-    global grid
+    global grid, valid
     grid = load_maze(current_maze)
     draw_maze(canvas, grid)
+    valid = is_valid_maze(grid) #the same check main.py does before it solves anything
+    if not valid:
+        canvas.create_text(4 * CELL, 8 * CELL - 20, text="Invalid", fill="#b71c1c", font=("Arial", 16, "bold"))
+        return
     start_r, start_c = find_symbol(grid, "S")
     if mode == "AI":
         start = (start_r, start_c, False)
@@ -90,7 +95,7 @@ def pick_mode(new_mode):
     show()
 
 def move(dr, dc):
-    if mode != "PLAYER":
+    if mode != "PLAYER" or not valid: #no player on a maze that is not valid
         return
     r = player["r"]
     c = player["c"]
